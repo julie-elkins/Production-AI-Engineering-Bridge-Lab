@@ -73,6 +73,20 @@ Two flavours of absence, likewise:
   effective dates. One is a limit of the world, the other is an open ask, and
   "unknown" loses the ask.
 
+## 2.1 The orchestration boundary
+
+The orchestrator reaches the tool layer through `agent_tools.registry`, which is the
+single place that declares tool names, schemas, identity requirements and write
+behaviour. `agent_tools.policy` is an implementation module behind that registry; it is
+not an orchestrator dependency.
+
+That distinction is structural, not a prompt instruction. A direct import from
+`orchestrator/` would let one path bypass the shared tool declaration and its controls,
+so `tests/test_architecture_boundaries.py` fails if that import appears. The check is
+intentionally limited to `agent_tools.policy`: other direct helper imports in the
+orchestrator are separate design decisions and are not silently reclassified by this
+invariant.
+
 ---
 
 ## 3. `make probe` — 21/21
